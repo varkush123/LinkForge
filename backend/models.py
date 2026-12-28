@@ -1,8 +1,7 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from datetime import datetime, timedelta, timezone
 
 from backend.database import Base
-
 
 
 # URL table
@@ -24,4 +23,23 @@ class URL(Base):
     expires_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc) + timedelta(days=7)
+    )
+
+
+# Click analytics table
+class Click(Base):
+
+    __tablename__ = "clicks"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    url_id = Column(
+        Integer,
+        ForeignKey("urls.id"),
+        nullable=False
+    )
+
+    clicked_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
     )

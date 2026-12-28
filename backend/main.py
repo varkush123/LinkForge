@@ -5,11 +5,12 @@ from pydantic import BaseModel, HttpUrl
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.models import URL
+from backend.models import URL, Click
 
 import secrets
 import string
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from sqlalchemy import func, cast, Date
 
 
 # Create FastAPI application
@@ -105,6 +106,89 @@ def redirect_url(short_code: str, db: Session = Depends(get_db)):
             detail="This short URL has expired"
         )
 
+    # Save click information
+    new_click = Click(
+        url_id=url_data.id
+    )
+
+    db.add(new_click)
+    db.commit()
+
     # Redirect to original URL
     return RedirectResponse(url=url_data.original_url)
 
+
+
+# Get analytics for all URLs
+@app.get("/api/analytics")
+def get_analytics(db: Session = Depends(get_db)):
+
+    # Get total clicks
+    total_clicks = db.query(Click).count()
+
+    # Get total URLs
+    total_urls = db.query(URL).count()
+
+    # Get click count for each URL
+    url_clicks = (
+        db.query(
+            URL.id,
+            URL.short_code,
+            URL.original_url,
+            func.count(Click.id).label("total_clicks")
+        )
+        .outerjoin(Click, URL.id == Click.url_id)
+        .group_by(URL.id)
+        .all()
+    )
+
+    # Prepare URL analytics
+    urls = []
+
+    for url in url_clicks:
+
+        urls.append({
+            "id": url.id,
+            "short_code": url.short_code,
+            "short_url": f"http://127.0.0.1:8000/{url.short_code}",
+            "original_url": url.original_url,
+            "total_clicks": url.total_clicks
+        })
+
+    return {
+        "total_urls": total_urls,
+        "total_clicks": total_clicks,
+        "urls": urls
+    }
+
+
+
+
+# Get date-wise click analytics
+@app.get("/api/analytics/daily")
+def get_daily_analytics(db: Session = Depends(get_db)):
+
+    # Get click count for each date
+    daily_clicks = (
+        db.query(
+            cast(Click.clicked_at, Date).label("click_date"),
+            func.count(Click.id).label("total_clicks")
+        )
+        .group_by(cast(Click.clicked_at, Date))
+        .order_by(cast(Click.clicked_at, Date))
+        .all()
+    )
+
+    # Prepare daily analytics data
+    result = []
+
+    for click in daily_clicks:
+
+        result.append({
+            "date": str(click.click_date),
+            "total_clicks": click.total_clicks
+        })
+
+    return {
+        "daily_analytics": result
+    }
