@@ -1,10 +1,15 @@
-
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, HttpUrl
+from sqlalchemy.orm import Session
+
+from backend.database import get_db
+from backend.models import URL
+
 import secrets
 import string
+from datetime import datetime, timezone
 
 
 # Create FastAPI application
@@ -18,10 +23,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-# Temporary storage for URLs
-url_database = {}
 
 
 # Define the URL request format
@@ -49,20 +50,29 @@ def home():
     }
 
 
+
 # Create a short URL
 @app.post("/api/shorten")
-def shorten_url(data: URLRequest):
+def shorten_url(data: URLRequest, db: Session = Depends(get_db)):
 
     original_url = str(data.original_url)
 
+    # Generate a unique short code
     short_code = generate_short_code()
 
-    # Check if code already exists
-    while short_code in url_database:
+    while db.query(URL).filter(URL.short_code == short_code).first():
         short_code = generate_short_code()
 
-    # Save URL mapping
-    url_database[short_code] = original_url
+    # Create a new URL record
+    new_url = URL(
+        original_url=original_url,
+        short_code=short_code
+    )
+
+    # Save URL in database
+    db.add(new_url)
+    db.commit()
+    db.refresh(new_url)
 
     return {
         "original_url": original_url,
@@ -71,16 +81,30 @@ def shorten_url(data: URLRequest):
     }
 
 
+
 # Redirect to original URL
 @app.get("/{short_code}")
-def redirect_url(short_code: str):
+def redirect_url(short_code: str, db: Session = Depends(get_db)):
 
-    if short_code not in url_database:
+    # Find short code in database
+    url_data = db.query(URL).filter(
+        URL.short_code == short_code
+    ).first()
+
+    # Check if short URL exists
+    if not url_data:
         raise HTTPException(
             status_code=404,
             detail="Short URL not found"
         )
 
-    original_url = url_database[short_code]
+    # Check if URL has expired
+    if url_data.expires_at <= datetime.now(timezone.utc):
+        raise HTTPException(
+            status_code=410,
+            detail="This short URL has expired"
+        )
 
-    return RedirectResponse(url=original_url)
+    # Redirect to original URL
+    return RedirectResponse(url=url_data.original_url)
+
