@@ -119,9 +119,7 @@ loginForm.addEventListener("submit", async function (event) {
             email: email,
             password: password
         });
-
         const sessionResult = await auth.getSession();
-
         if (sessionResult.data?.session) {
             showMessage("Login successful! Redirecting...");
 

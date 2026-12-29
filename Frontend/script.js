@@ -1,3 +1,5 @@
+import auth from "./auth.js";
+
 // Get HTML elements
 const originalUrlInput = document.getElementById("originalUrl");
 const shortenBtn = document.getElementById("shortenBtn");
@@ -39,21 +41,33 @@ shortenBtn.addEventListener("click", async function () {
 
     try {
 
-        // Send URL to FastAPI backend
+        // Get current login session
+        const sessionResult = await auth.getSession();
+        const token = sessionResult.data?.session?.token;
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "auth.html";
+            return;
+        }
+
+        // Send URL and JWT token to backend
         const response = await fetch("http://127.0.0.1:8000/api/shorten", {
-
             method: "POST",
-
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
             },
-
             body: JSON.stringify({
                 original_url: originalUrl
             })
-
         });
 
+        if (response.status === 401) {
+            alert("Session expired. Please login again.");
+            window.location.href = "auth.html";
+            return;
+        }
 
         const data = await response.json();
 
@@ -61,7 +75,6 @@ shortenBtn.addEventListener("click", async function () {
         if (!response.ok) {
             throw new Error(data.detail || "Something went wrong");
         }
-
 
         // Store original URL for preview
         currentOriginalUrl = data.original_url;
@@ -75,7 +88,6 @@ shortenBtn.addEventListener("click", async function () {
 
         // Reset copy button
         copyBtn.textContent = "Copy";
-
 
     } catch (error) {
 
@@ -135,4 +147,3 @@ previewBtn.addEventListener("click", function () {
     previewSection.hidden = false;
 
 });
-

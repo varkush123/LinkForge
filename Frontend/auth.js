@@ -6,5 +6,4 @@ const auth = createAuthClient(
 );
 
 // Make auth available to other JavaScript files
-console.log("Neon Auth client initialized successfully!");
 export default auth;

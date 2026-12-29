@@ -14,6 +14,7 @@ class URL(Base):
     original_url = Column(String, nullable=False)
 
     short_code = Column(String(8), unique=True, index=True, nullable=False)
+    user_id = Column(String, nullable=True, index=True)
 
     created_at = Column(
         DateTime(timezone=True),

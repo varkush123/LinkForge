@@ -9,8 +9,9 @@ from backend.models import URL, Click
 
 import secrets
 import string
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from sqlalchemy import func, cast, Date
+from backend.auth import get_current_user
 
 
 # Create FastAPI application
@@ -54,7 +55,11 @@ def home():
 
 # Create a short URL
 @app.post("/api/shorten")
-def shorten_url(data: URLRequest, db: Session = Depends(get_db)):
+def shorten_url(
+    data: URLRequest,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
 
     original_url = str(data.original_url)
 
@@ -67,7 +72,8 @@ def shorten_url(data: URLRequest, db: Session = Depends(get_db)):
     # Create a new URL record
     new_url = URL(
         original_url=original_url,
-        short_code=short_code
+        short_code=short_code,
+        user_id=current_user["sub"]
     )
 
     # Save URL in database
@@ -116,6 +122,35 @@ def redirect_url(short_code: str, db: Session = Depends(get_db)):
 
     # Redirect to original URL
     return RedirectResponse(url=url_data.original_url)
+
+
+@app.get("/api/my-urls")
+def get_my_urls(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    user_urls = (
+        db.query(URL)
+        .filter(URL.user_id == current_user["sub"])
+        .all()
+    )
+
+    result = []
+
+    for url in user_urls:
+        result.append({
+            "id": url.id,
+            "original_url": url.original_url,
+            "short_code": url.short_code,
+            "short_url": f"http://127.0.0.1:8000/{url.short_code}",
+            "created_at": url.created_at,
+            "expires_at": url.expires_at
+        })
+
+    return {
+        "total_urls": len(result),
+        "urls": result
+    }
 
 
 

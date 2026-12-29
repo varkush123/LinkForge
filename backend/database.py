@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 Base = declarative_base()
@@ -42,13 +42,3 @@ def get_db():
 
     finally:
         db.close()
-
-# Test database connection
-def test_connection():
-
-    with engine.connect() as connection:
-
-        result = connection.execute(text("SELECT 1"))
-
-        print("Database connected successfully!")
-        print("Test result:", result.scalar())
