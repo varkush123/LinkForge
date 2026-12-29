@@ -7,8 +7,8 @@ const previewStatus = document.getElementById("previewStatus");
 const previewExpiry = document.getElementById("previewExpiry");
 const continueBtn = document.getElementById("continueBtn");
 
-// Store original URL
-let originalUrl = "";
+// Store short URL
+let shortUrl = "";
 
 
 // Load preview details
@@ -48,8 +48,8 @@ async function loadPreview() {
             throw new Error(data.detail || "Unable to load preview");
         }
 
-        // Save original URL for Continue button
-        originalUrl = data.original_url;
+        // Save short URL for Continue button
+        shortUrl = data.short_url;
 
         // Display URL details
         destinationDomain.textContent = new URL(data.original_url).hostname;
@@ -73,8 +73,8 @@ async function loadPreview() {
 
 // Continue to original website
 continueBtn.addEventListener("click", function () {
-    if (originalUrl) {
-        window.open(originalUrl, "_blank", "noopener,noreferrer");
+    if (shortUrl) {
+        window.open(shortUrl, "_blank", "noopener,noreferrer");
     }
 });
 

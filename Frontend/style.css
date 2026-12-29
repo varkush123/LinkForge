@@ -888,3 +888,36 @@ body {
 .auth-card > a:hover {
     text-decoration: underline;
 }
+
+
+
+/* Dashboard Action Buttons */
+
+.table-container td button {
+    padding: 7px 11px;
+    margin: 3px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.table-container td .copy-btn {
+    background: #e8e7ff;
+    color: #5145cd;
+}
+
+.table-container td .preview-btn {
+    background: #5145cd;
+    color: white;
+}
+
+.table-container td .delete-btn {
+    background: #ffe8e8;
+    color: #d93636;
+}
+
+.table-container td button:hover {
+    opacity: 0.85;
+}

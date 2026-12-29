@@ -102,6 +102,7 @@ function displayUrls(urls) {
         // Create Copy button
         const copyBtn = document.createElement("button");
         copyBtn.textContent = "Copy";
+        copyBtn.className = "copy-btn";
 
         copyBtn.addEventListener("click", async function () {
             try {
@@ -117,6 +118,7 @@ function displayUrls(urls) {
         // Create Preview button
         const previewBtn = document.createElement("button");
         previewBtn.textContent = "Preview";
+        previewBtn.className = "preview-btn";
 
         
         previewBtn.addEventListener("click", function () {
@@ -127,10 +129,61 @@ function displayUrls(urls) {
             );
         });
 
+    
+        // Create Delete button
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.addEventListener("click", async function () {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this URL?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            try {
+                const result = await auth.getSession();
+                const token = result.data.session.token;
+
+                const response = await fetch(
+                    `http://127.0.0.1:8000/api/my-urls/${url.id}`,
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Unable to delete URL");
+                }
+
+                alert("URL deleted successfully!");
+
+                // Refresh dashboard data
+                await loadMyUrls(token);
+                await loadDailyAnalytics(token);
+
+            } catch (error) {
+                console.error("Delete error:", error);
+                alert(error.message);
+            }
+        });
+       
+
+
 
 
         // Add buttons to Actions column
-        actionsCell.append(copyBtn, previewBtn);
+        actionsCell.append(copyBtn, previewBtn, deleteBtn);
 
 
         row.append(

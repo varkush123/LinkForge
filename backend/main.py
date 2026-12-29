@@ -215,6 +215,42 @@ def get_url_preview(
 
 
 
+# Delete a URL
+@app.delete("/api/my-urls/{url_id}")
+def delete_my_url(
+    url_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    # Find URL owned by the logged-in user
+    url_data = db.query(URL).filter(
+        URL.id == url_id,
+        URL.user_id == current_user["sub"]
+    ).first()
+
+    # Check if URL exists
+    if not url_data:
+        raise HTTPException(
+            status_code=404,
+            detail="URL not found"
+        )
+
+    # Delete related click records first
+    db.query(Click).filter(
+        Click.url_id == url_id
+    ).delete(synchronize_session=False)
+
+    # Delete URL
+    db.delete(url_data)
+    db.commit()
+
+    return {
+        "message": "URL deleted successfully"
+    }
+
+
+
 # Get analytics for all URLs
 @app.get("/api/analytics")
 def get_analytics(db: Session = Depends(get_db)):
