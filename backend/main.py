@@ -124,32 +124,93 @@ def redirect_url(short_code: str, db: Session = Depends(get_db)):
     return RedirectResponse(url=url_data.original_url)
 
 
+
 @app.get("/api/my-urls")
 def get_my_urls(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    # Get only the logged-in user's URLs and their click counts
     user_urls = (
-        db.query(URL)
+        db.query(
+            URL,
+            func.count(Click.id).label("click_count")
+        )
+        .outerjoin(Click, URL.id == Click.url_id)
         .filter(URL.user_id == current_user["sub"])
+        .group_by(URL.id)
         .all()
     )
 
     result = []
+    total_clicks = 0
+    active_urls = 0
+    expired_urls = 0
 
-    for url in user_urls:
+    now = datetime.now(timezone.utc)
+
+    for url, click_count in user_urls:
+
+        # Check URL status
+        if url.expires_at <= now:
+            status = "Expired"
+            expired_urls += 1
+        else:
+            status = "Active"
+            active_urls += 1
+
+        total_clicks += click_count
+
         result.append({
             "id": url.id,
             "original_url": url.original_url,
             "short_code": url.short_code,
             "short_url": f"http://127.0.0.1:8000/{url.short_code}",
             "created_at": url.created_at,
-            "expires_at": url.expires_at
+            "expires_at": url.expires_at,
+            "clicks": click_count,
+            "status": status
         })
 
     return {
         "total_urls": len(result),
+        "total_clicks": total_clicks,
+        "active_urls": active_urls,
+        "expired_urls": expired_urls,
         "urls": result
+    }
+
+
+
+# Get details of a single URL for preview
+@app.get("/api/my-urls/{url_id}")
+def get_url_preview(
+    url_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    url_data = db.query(URL).filter(
+        URL.id == url_id,
+        URL.user_id == current_user["sub"]
+    ).first()
+
+    if not url_data:
+        raise HTTPException(
+            status_code=404,
+            detail="URL not found"
+        )
+
+    now = datetime.now(timezone.utc)
+
+    status = "Expired" if url_data.expires_at <= now else "Active"
+
+    return {
+        "id": url_data.id,
+        "original_url": url_data.original_url,
+        "short_url": f"http://127.0.0.1:8000/{url_data.short_code}",
+        "expires_at": url_data.expires_at,
+        "status": status
     }
 
 
@@ -201,14 +262,19 @@ def get_analytics(db: Session = Depends(get_db)):
 
 # Get date-wise click analytics
 @app.get("/api/analytics/daily")
-def get_daily_analytics(db: Session = Depends(get_db)):
+def get_daily_analytics(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
 
-    # Get click count for each date
+    # Get daily clicks only for the logged-in user's URLs
     daily_clicks = (
         db.query(
             cast(Click.clicked_at, Date).label("click_date"),
             func.count(Click.id).label("total_clicks")
         )
+        .join(URL, Click.url_id == URL.id)
+        .filter(URL.user_id == current_user["sub"])
         .group_by(cast(Click.clicked_at, Date))
         .order_by(cast(Click.clicked_at, Date))
         .all()
@@ -218,7 +284,6 @@ def get_daily_analytics(db: Session = Depends(get_db)):
     result = []
 
     for click in daily_clicks:
-
         result.append({
             "date": str(click.click_date),
             "total_clicks": click.total_clicks

@@ -5,32 +5,161 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LinkForge | Dashboard</title>
+    <title>LinkForge | User Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="auth-container">
+    <main class="dashboard-container">
 
-        <section class="auth-card">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
 
-            <h1>LinkForge</h1>
+            <div class="brand">
+                <span class="brand-icon">L</span>
+                <span>LinkForge</span>
+            </div>
 
-            <h2>Welcome to your Dashboard</h2>
+            <div class="dashboard-nav">
+                <a href="index.html">Create Short URL</a>
+                <a href="public-urls.html">Explore Public URLs</a>
 
-            <p id="userInfo">Loading user details...</p>
+                <button id="logoutBtn" type="button">
+                    Logout
+                </button>
+            </div>
 
-            <button id="logoutBtn" class="auth-submit">
-                Logout
-            </button>
+        </nav>
+
+
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+
+            <div>
+                <h1>Welcome to your Dashboard</h1>
+
+                <p id="userInfo">
+                    Loading user details...
+                </p>
+            </div>
 
         </section>
 
+
+        <!-- Summary Cards -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total URLs</h3>
+                <p id="totalUrls">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Clicks</h3>
+                <p id="totalClicks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active URLs</h3>
+                <p id="activeUrls">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Expired URLs</h3>
+                <p id="expiredUrls">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- My URLs Section -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My URLs</h2>
+
+                    <p>
+                        Manage all your shortened links in one place.
+                    </p>
+                </div>
+
+                <a href="index.html" class="create-btn">
+                    Create Short URL
+                </a>
+            </div>
+
+
+            <!-- URL Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Original URL</th>
+                            <th>Short URL</th>
+                            <th>Created At</th>
+                            <th>Expires At</th>
+                            <th>Clicks</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="urlTableBody">
+
+                        <tr>
+                            <td colspan="7">
+                                Loading your URLs...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Daily Analytics Section -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daily Click Analytics</h2>
+
+                    <p>
+                        Track how many times your links are clicked each day.
+                    </p>
+                </div>
+            </div>
+
+            <div class="analytics-container">
+
+                <canvas id="dailyAnalyticsChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>© 2026 LinkForge. Make every link count.</p>
+
+        </footer>
+
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="dashboard.js"></script>
 
 </body>
+
 </html>

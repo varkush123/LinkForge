@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkForge | URL Preview</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <h1>LinkForge</h1>
+
+            <h2>Link Preview</h2>
+
+            <p>Review the link details before visiting the website.</p>
+
+            <div class="preview-details">
+
+                <p>
+                    <strong>Destination Domain:</strong>
+                    <span id="destinationDomain">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Short URL:</strong>
+                    <span id="previewShortUrl">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="previewStatus">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Expires At:</strong>
+                    <span id="previewExpiry">Loading...</span>
+                </p>
+
+            </div>
+
+            <p class="preview-warning">
+                LinkForge does not guarantee that the destination website is safe.
+                Check the website before proceeding.
+            </p>
+
+            <button id="continueBtn" class="auth-submit" type="button">
+                Continue to Website
+            </button>
+
+            <a href="dashboard.html">Back to Dashboard</a>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="preview.js"></script>
+
+</body>
+
+</html>
