@@ -3,6 +3,7 @@ import auth from "./auth.js";
 // Get HTML elements
 const originalUrlInput = document.getElementById("originalUrl");
 const shortenBtn = document.getElementById("shortenBtn");
+const urlVisibility = document.getElementById("urlVisibility");
 
 const resultSection = document.getElementById("result");
 const shortUrlElement = document.getElementById("shortUrl");
@@ -59,7 +60,8 @@ shortenBtn.addEventListener("click", async function () {
                 "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({
-                original_url: originalUrl
+                original_url: originalUrl,
+                is_public: urlVisibility.value === "true"
             })
         });
 

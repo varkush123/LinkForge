@@ -97,7 +97,12 @@ function displayUrls(urls) {
         const statusCell = document.createElement("td");
         statusCell.textContent = url.status;
 
+        // Display URL visibility
+        const visibilityCell = document.createElement("td");
+        visibilityCell.textContent = url.is_public ? "Public" : "Private";
+
         const actionsCell = document.createElement("td");
+        actionsCell.className = "actions-cell";
         
         // Create Copy button
         const copyBtn = document.createElement("button");
@@ -193,6 +198,7 @@ function displayUrls(urls) {
             expiresCell,
             clicksCell,
             statusCell,
+            visibilityCell,
             actionsCell
         );
 

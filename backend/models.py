@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
 from datetime import datetime, timedelta, timezone
 
 from backend.database import Base
@@ -15,6 +15,7 @@ class URL(Base):
 
     short_code = Column(String(8), unique=True, index=True, nullable=False)
     user_id = Column(String, nullable=True, index=True)
+    is_public = Column(Boolean, default=False, nullable=False)
 
     created_at = Column(
         DateTime(timezone=True),

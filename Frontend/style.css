@@ -115,6 +115,33 @@ body {
     box-shadow: 0 10px 35px rgba(54, 48, 130, 0.08);
 }
 
+/* URL Visibility Option */
+.visibility-option {
+    margin-top: 20px;
+}
+
+.visibility-option select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #333354;
+    background: white;
+    outline: none;
+    cursor: pointer;
+    transition: border 0.2s;
+}
+
+.visibility-option select:focus {
+    border-color: #6256db;
+}
+
+.visibility-option .input-hint {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
 
 .url-section label,
 .result label {
@@ -920,4 +947,16 @@ body {
 
 .table-container td button:hover {
     opacity: 0.85;
+}
+
+
+
+.actions-cell {
+    white-space: nowrap;
+    min-width: 220px;
+}
+
+.actions-cell button {
+    display: inline-block;
+    margin-right: 5px;
 }

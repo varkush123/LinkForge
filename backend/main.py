@@ -30,6 +30,7 @@ app.add_middleware(
 # Define the URL request format
 class URLRequest(BaseModel):
     original_url: HttpUrl
+    is_public: bool = False
 
 
 # Generate a random 8-character code
@@ -73,7 +74,8 @@ def shorten_url(
     new_url = URL(
         original_url=original_url,
         short_code=short_code,
-        user_id=current_user["sub"]
+        user_id=current_user["sub"],
+        is_public=data.is_public
     )
 
     # Save URL in database
@@ -165,6 +167,7 @@ def get_my_urls(
             "id": url.id,
             "original_url": url.original_url,
             "short_code": url.short_code,
+            "is_public": url.is_public,
             "short_url": f"http://127.0.0.1:8000/{url.short_code}",
             "created_at": url.created_at,
             "expires_at": url.expires_at,
