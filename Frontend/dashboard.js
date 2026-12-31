@@ -24,6 +24,7 @@ async function checkSession() {
 
         const user = result.data.user;
         const token = result.data.session.token;
+        //console.log("Session Token:", token);
 
         userInfo.textContent = `Welcome, ${user.name || user.email}`;
 
@@ -153,6 +154,7 @@ function displayUrls(urls) {
             try {
                 const result = await auth.getSession();
                 const token = result.data.session.token;
+               
 
                 const response = await fetch(
                     `http://127.0.0.1:8000/api/my-urls/${url.id}`,

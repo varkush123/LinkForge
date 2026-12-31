@@ -184,6 +184,51 @@ def get_my_urls(
     }
 
 
+# Get all public URLs
+@app.get("/api/public-urls")
+def get_public_urls(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    # Get only public URLs and their click counts
+    public_urls = (
+        db.query(
+            URL,
+            func.count(Click.id).label("click_count")
+        )
+        .outerjoin(Click, URL.id == Click.url_id)
+        .filter(URL.is_public.is_(True))
+        .group_by(URL.id)
+        .all()
+    )
+
+    result = []
+
+    for url, click_count in public_urls:
+
+        # Check URL status
+        if url.expires_at <= datetime.now(timezone.utc):
+            status = "Expired"
+        else:
+            status = "Active"
+
+        result.append({
+            "id": url.id,
+            "original_url": url.original_url,
+            "short_code": url.short_code,
+            "short_url": f"http://127.0.0.1:8000/{url.short_code}",
+            "created_at": url.created_at,
+            "expires_at": url.expires_at,
+            "clicks": click_count,
+            "status": status
+        })
+
+    return {
+        "total_urls": len(result),
+        "urls": result
+    }
+
 
 # Get details of a single URL for preview
 @app.get("/api/my-urls/{url_id}")
@@ -216,6 +261,37 @@ def get_url_preview(
         "status": status
     }
 
+
+@app.get("/api/public-urls/{url_id}")
+def get_public_url_preview(
+    url_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    # Find only public URLs
+    url_data = db.query(URL).filter(
+        URL.id == url_id,
+        URL.is_public.is_(True)
+    ).first()
+
+    if not url_data:
+        raise HTTPException(
+            status_code=404,
+            detail="Public URL not found"
+        )
+
+    now = datetime.now(timezone.utc)
+
+    status = "Expired" if url_data.expires_at <= now else "Active"
+
+    return {
+        "id": url_data.id,
+        "original_url": url_data.original_url,
+        "short_url": f"http://127.0.0.1:8000/{url_data.short_code}",
+        "expires_at": url_data.expires_at,
+        "status": status
+    }
 
 
 # Delete a URL
