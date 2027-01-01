@@ -420,15 +420,17 @@ def get_all_users(
 
     query = text("""
         SELECT
-            id,
-            name,
-            email,
-            "emailVerified",
-            "createdAt"
-        FROM neon_auth."user"
-        ORDER BY "createdAt" DESC
+            u.id,
+            u.name,
+            u.email,
+            u."emailVerified",
+            u."createdAt",
+            COALESCE(ur.role, 'user') AS app_role
+        FROM neon_auth."user" AS u
+        LEFT JOIN user_roles AS ur
+        ON ur.user_id = u.id::text
+        ORDER BY u."createdAt" DESC
     """)
-
     result = db.execute(query)
 
     users = []
@@ -439,6 +441,7 @@ def get_all_users(
             "name": user.name,
             "email": user.email,
             "email_verified": user.emailVerified,
+            "role": user.app_role,
             "created_at": user.createdAt
         })
 

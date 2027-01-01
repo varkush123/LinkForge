@@ -4,6 +4,7 @@ import auth from "./auth.js";
 const totalUrls = document.getElementById("totalUrls");
 const totalClicks = document.getElementById("totalClicks");
 const adminUrlTableBody = document.getElementById("adminUrlTableBody");
+const adminUserTableBody = document.getElementById("adminUserTableBody");
 const logoutBtn = document.getElementById("logoutBtn");
 const totalUsers = document.getElementById("totalUsers");
 
@@ -62,6 +63,38 @@ async function loadAdminDashboard() {
 
         // Update total users count
         totalUsers.textContent = usersData.total_users;
+        // Clear existing user rows
+        adminUserTableBody.innerHTML = "";
+
+        // Display message if no users exist
+        if (usersData.users.length === 0) {
+
+            adminUserTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5">No registered users found.</td>
+                </tr>
+            `;
+
+        } else {
+
+            // Display all registered users
+            usersData.users.forEach(function (user) {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${user.name || "N/A"}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td>${user.email_verified ? "Verified" : "Not Verified"}</td>
+                    <td>-</td>
+                `;
+
+                adminUserTableBody.appendChild(row);
+
+            });
+
+        }
 
         // Update summary cards
         totalUrls.textContent = data.total_urls;

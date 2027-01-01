@@ -24,8 +24,7 @@ async function checkSession() {
 
         const user = result.data.user;
         const token = result.data.session.token;
-        //console.log("Session Token:", token);
-
+        
         userInfo.textContent = `Welcome, ${user.name || user.email}`;
 
         // Load dashboard data
