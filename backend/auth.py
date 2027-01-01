@@ -7,6 +7,9 @@ from dotenv import load_dotenv
 
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy.orm import Session
+from backend.database import get_db
+from backend.models import UserRole
 
 
 # Load environment variables
@@ -64,3 +67,21 @@ def get_current_user(
             status_code=401,
             detail="Invalid or expired token"
         ) 
+
+# Verify whether the logged-in user is an admin
+def get_admin_user(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    user_role = db.query(UserRole).filter(
+        UserRole.user_id == current_user["sub"]
+    ).first()
+
+    if not user_role or user_role.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Admin access required"
+        )
+
+    return current_user

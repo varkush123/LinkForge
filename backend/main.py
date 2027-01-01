@@ -5,13 +5,14 @@ from pydantic import BaseModel, HttpUrl
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.models import URL, Click
+from backend.models import URL, Click, UserRole
 
 import secrets
 import string
 from datetime import datetime, timezone
 from sqlalchemy import func, cast, Date
-from backend.auth import get_current_user
+from backend.auth import get_current_user, get_admin_user
+from sqlalchemy import text
 
 
 # Create FastAPI application
@@ -50,6 +51,40 @@ def generate_short_code():
 def home():
     return {
         "message": "Welcome to LinkForge API!"
+    }
+
+
+# Get the logged-in user's role
+@app.get("/api/me/role")
+def get_user_role(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    user_role = db.query(UserRole).filter(
+        UserRole.user_id == current_user["sub"]
+    ).first()
+
+    # If no role is assigned, treat the user as a normal user
+    if not user_role:
+        return {
+            "user_id": current_user["sub"],
+            "role": "user"
+        }
+
+    return {
+        "user_id": current_user["sub"],
+        "role": user_role.role
+    }
+
+
+# Get logged-in user's ID
+@app.get("/api/me")
+def get_my_profile(
+    current_user: dict = Depends(get_current_user)
+):
+    return {
+        "user_id": current_user["sub"]
     }
 
 
@@ -332,8 +367,10 @@ def delete_my_url(
 
 # Get analytics for all URLs
 @app.get("/api/analytics")
-def get_analytics(db: Session = Depends(get_db)):
-
+def get_analytics(
+    admin_user: dict = Depends(get_admin_user),
+    db: Session = Depends(get_db)
+):
     # Get total clicks
     total_clicks = db.query(Click).count()
 
@@ -372,6 +409,43 @@ def get_analytics(db: Session = Depends(get_db)):
         "urls": urls
     }
 
+
+
+# Get all registered users (Admin only)
+@app.get("/api/admin/users")
+def get_all_users(
+    admin_user: dict = Depends(get_admin_user),
+    db: Session = Depends(get_db)
+):
+
+    query = text("""
+        SELECT
+            id,
+            name,
+            email,
+            "emailVerified",
+            "createdAt"
+        FROM neon_auth."user"
+        ORDER BY "createdAt" DESC
+    """)
+
+    result = db.execute(query)
+
+    users = []
+
+    for user in result:
+        users.append({
+            "user_id": str(user.id),
+            "name": user.name,
+            "email": user.email,
+            "email_verified": user.emailVerified,
+            "created_at": user.createdAt
+        })
+
+    return {
+        "total_users": len(users),
+        "users": users
+    }
 
 
 

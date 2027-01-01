@@ -1,5 +1,5 @@
 from backend.database import engine, Base
-from backend.models import URL, Click
+from backend.models import URL, Click, UserRole
 
 
 # Create database tables

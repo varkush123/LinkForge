@@ -104,7 +104,6 @@ verifyForm.addEventListener("submit", async function (event) {
 
 
 
-
 // Login existing user
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -119,12 +118,39 @@ loginForm.addEventListener("submit", async function (event) {
             email: email,
             password: password
         });
+
+        // Get logged-in session
         const sessionResult = await auth.getSession();
+
         if (sessionResult.data?.session) {
+
+            // Get JWT token
+            const token = sessionResult.data.session.token;
+
+            // Check user role from backend
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/me/role",
+                {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to verify user role.");
+            }
+
+            const userData = await response.json();
+
             showMessage("Login successful! Redirecting...");
 
-            // Open dashboard after successful login
-            window.location.href = "dashboard.html";
+            // Redirect according to user role
+            if (userData.role === "admin") {
+                window.location.href = "admin-dashboard.html";
+            } else {
+                window.location.href = "dashboard.html";
+            }
 
         } else {
             showMessage("Login successful, but session not found.");

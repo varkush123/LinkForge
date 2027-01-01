@@ -1,0 +1,122 @@
+import auth from "./auth.js";
+
+// Get dashboard elements
+const totalUrls = document.getElementById("totalUrls");
+const totalClicks = document.getElementById("totalClicks");
+const adminUrlTableBody = document.getElementById("adminUrlTableBody");
+const logoutBtn = document.getElementById("logoutBtn");
+const totalUsers = document.getElementById("totalUsers");
+
+// Load admin dashboard data
+async function loadAdminDashboard() {
+
+    try {
+        // Get current session
+        const sessionResult = await auth.getSession();
+
+        if (!sessionResult.data?.session) {
+            window.location.href = "auth.html";
+            return;
+        }
+
+        // Get JWT token
+        const token = sessionResult.data.session.token;
+      
+
+        // Fetch admin analytics
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/analytics",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 403) {
+            window.location.href = "dashboard.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to load admin analytics.");
+        }
+
+        const data = await response.json();
+
+        // Fetch registered users
+        const usersResponse = await fetch(
+            "http://127.0.0.1:8000/api/admin/users",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!usersResponse.ok) {
+            throw new Error("Failed to load registered users.");
+        }
+
+        const usersData = await usersResponse.json();
+
+        // Update total users count
+        totalUsers.textContent = usersData.total_users;
+
+        // Update summary cards
+        totalUrls.textContent = data.total_urls;
+        totalClicks.textContent = data.total_clicks;
+
+        // Clear existing table rows
+        adminUrlTableBody.innerHTML = "";
+
+        // Show message if no URLs exist
+        if (data.urls.length === 0) {
+            adminUrlTableBody.innerHTML = `
+                <tr>
+                    <td colspan="3">No URLs available.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        // Display all URLs
+        data.urls.forEach(function (url) {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${url.original_url}</td>
+                <td>
+                    <a href="${url.short_url}" target="_blank">
+                        ${url.short_url}
+                    </a>
+                </td>
+                <td>${url.total_clicks}</td>
+            `;
+
+            adminUrlTableBody.appendChild(row);
+
+        });
+
+    } catch (error) {
+        console.error("Admin dashboard error:", error);
+        adminUrlTableBody.innerHTML = `
+            <tr>
+                <td colspan="3">Unable to load dashboard data.</td>
+            </tr>
+        `;
+    }
+}
+
+// Logout admin
+logoutBtn.addEventListener("click", async function () {
+
+    await auth.signOut();
+
+    window.location.href = "auth.html";
+
+});
+
+// Load dashboard when page opens
+loadAdminDashboard();

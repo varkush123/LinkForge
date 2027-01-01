@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkForge | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <h2>LinkForge</h2>
+            <p class="admin-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="#overview" class="active">Dashboard</a>
+                <a href="#users">User Management</a>
+                <a href="#urls">URL Management</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#roles">Role Management</a>
+            </nav>
+
+            <button id="logoutBtn">Logout</button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your LinkForge platform</p>
+                </div>
+
+                <span class="admin-badge">Administrator</span>
+            </header>
+
+
+            <!-- Overview -->
+            <section id="overview">
+
+                <h2>Platform Overview</h2>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total URLs</h3>
+                        <p id="totalUrls">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Clicks</h3>
+                        <p id="totalClicks">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- User Management -->
+            <section id="users" class="admin-section">
+
+                <h2>User Management</h2>
+
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Email Verified</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminUserTableBody">
+                            <tr>
+                                <td colspan="3">User management coming soon.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- URL Management -->
+            <section id="urls" class="admin-section">
+
+                <h2>URL Management</h2>
+
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Original URL</th>
+                                <th>Short URL</th>
+                                <th>Total Clicks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminUrlTableBody">
+                            <tr>
+                                <td colspan="4">Loading URLs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Analytics -->
+            <section id="analytics" class="admin-section">
+
+                <h2>Platform Analytics</h2>
+
+                <p>Overall URL and click statistics are available in the overview above.</p>
+
+            </section>
+
+
+            <!-- Role Management -->
+            <section id="roles" class="admin-section">
+
+                <h2>Role Management</h2>
+
+                <p>Manage user and admin permissions from this section.</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="admin-dashboard.js"></script>
+
+</body>
+
+</html>

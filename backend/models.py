@@ -45,3 +45,17 @@ class Click(Base):
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
+
+
+# User roles table
+class UserRole(Base):
+
+    __tablename__ = "user_roles"
+
+    user_id = Column(String, primary_key=True)
+
+    role = Column(
+        String,
+        default="user",
+        nullable=False
+    )
