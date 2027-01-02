@@ -10,157 +10,145 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
 
-    <main class="dashboard-container">
+<body class="dashboard-page">
 
-        <!-- Navigation Bar -->
-        <nav class="navbar">
+    <div class="admin-layout user-dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
 
-            <div class="brand">
-                <span class="brand-icon">L</span>
-                <span>LinkForge</span>
-            </div>
+            <h2>LinkForge</h2>
+            <p class="admin-label">USER PANEL</p>
 
-            <div class="dashboard-nav">
+            <nav>
+                <a href="#overview" class="active">Dashboard</a>
+                <a href="#my-urls">My URLs</a>
                 <a href="index.html">Create Short URL</a>
                 <a href="public-urls.html">Explore Public URLs</a>
+                <a href="#analytics">Analytics</a>
+            </nav>
 
-                <button id="logoutBtn" type="button">
-                    Logout
-                </button>
-            </div>
+            <button id="logoutBtn" type="button">Logout</button>
 
-        </nav>
-
-
-        <!-- Dashboard Header -->
-        <section class="dashboard-header">
-
-            <div>
-                <h1>Welcome to your Dashboard</h1>
-
-                <p id="userInfo">
-                    Loading user details...
-                </p>
-            </div>
-
-        </section>
+        </aside>
 
 
-        <!-- Summary Cards -->
-        <section class="dashboard-stats">
+        <!-- Main Content -->
+        <main class="admin-main">
 
-            <div class="stat-card">
-                <h3>Total URLs</h3>
-                <p id="totalUrls">0</p>
-            </div>
+            <!-- Header -->
+            <header class="admin-header">
 
-            <div class="stat-card">
-                <h3>Total Clicks</h3>
-                <p id="totalClicks">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Active URLs</h3>
-                <p id="activeUrls">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Expired URLs</h3>
-                <p id="expiredUrls">0</p>
-            </div>
-
-        </section>
-
-
-        <!-- My URLs Section -->
-        <section class="dashboard-section">
-
-            <div class="section-heading">
                 <div>
-                    <h2>My URLs</h2>
-
-                    <p>
-                        Manage all your shortened links in one place.
-                    </p>
+                    <h1>My Dashboard</h1>
+                    <p id="userInfo">Loading user details...</p>
                 </div>
 
-                <a href="index.html" class="create-btn">
-                    Create Short URL
-                </a>
-            </div>
+                <span class="admin-badge">User Panel</span>
+
+            </header>
 
 
-            <!-- URL Table -->
-            <div class="table-container">
+            <!-- Overview -->
+            <section id="overview">
 
-                <table>
+                <h2>Dashboard Overview</h2>
 
-                    <thead>
-                        <tr>
-                            <th>Original URL</th>
-                            <th>Short URL</th>
-                            <th>Created At</th>
-                            <th>Expires At</th>
-                            <th>Clicks</th>
-                            <th>Status</th>
-                            <th>Visibility</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                <div class="stats-container">
 
-                    <tbody id="urlTableBody">
+                    <div class="stat-card">
+                        <h3>Total URLs</h3>
+                        <p id="totalUrls">0</p>
+                    </div>
 
-                        <tr>
-                            <td colspan="8">
-                                Loading your URLs...
-                            </td>
-                        </tr>
+                    <div class="stat-card">
+                        <h3>Total Clicks</h3>
+                        <p id="totalClicks">0</p>
+                    </div>
 
-                    </tbody>
+                    <div class="stat-card">
+                        <h3>Active URLs</h3>
+                        <p id="activeUrls">0</p>
+                    </div>
 
-                </table>
+                    <div class="stat-card">
+                        <h3>Expired URLs</h3>
+                        <p id="expiredUrls">0</p>
+                    </div>
 
-            </div>
-
-        </section>
-
-
-        <!-- Daily Analytics Section -->
-        <section class="dashboard-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Daily Click Analytics</h2>
-
-                    <p>
-                        Track how many times your links are clicked each day.
-                    </p>
                 </div>
-            </div>
 
-            <div class="analytics-container">
-
-                <canvas id="dailyAnalyticsChart"></canvas>
-
-            </div>
-
-        </section>
+            </section>
 
 
-        <!-- Footer -->
-        <footer class="footer">
+            <!-- My URLs -->
+            <section id="my-urls" class="admin-section">
 
-            <p>© 2026 LinkForge. Make every link count.</p>
+                <h2>My URLs</h2>
 
-        </footer>
+                <p>Manage all your shortened links in one place.</p>
 
-    </main>
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Original URL</th>
+                                <th>Short URL</th>
+                                <th>Created At</th>
+                                <th>Expires At</th>
+                                <th>Clicks</th>
+                                <th>Status</th>
+                                <th>Visibility</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="urlTableBody">
+                            <tr>
+                                <td colspan="8">Loading your URLs...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Analytics -->
+            <section id="analytics" class="admin-section">
+
+                <h2>Daily Click Analytics</h2>
+
+                <p>Track how many times your links are clicked each day.</p>
+
+                <div class="chart-container">
+
+                    <canvas id="dailyAnalyticsChart"></canvas>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+
+                <p>© 2027 LinkForge. Make every link count.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="dashboard.js"></script>
 
 </body>
+
 
 </html>

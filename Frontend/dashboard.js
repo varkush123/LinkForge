@@ -70,7 +70,7 @@ function displayUrls(urls) {
     if (urls.length === 0) {
         urlTableBody.innerHTML = `
             <tr>
-                <td colspan="7">You haven't created any URLs yet.</td>
+                <td colspan="8">You haven't created any URLs yet.</td>
             </tr>
         `;
         return;
@@ -208,6 +208,7 @@ function displayUrls(urls) {
 }
 
 
+let dailyChart = null;
 // Get daily click analytics
 async function loadDailyAnalytics(token) {
     const response = await fetch("http://127.0.0.1:8000/api/analytics/daily", {
@@ -229,7 +230,11 @@ async function loadDailyAnalytics(token) {
     // Create daily analytics chart
     const chartCanvas = document.getElementById("dailyAnalyticsChart");
 
-    new Chart(chartCanvas, {
+    if (dailyChart) {
+        dailyChart.destroy();
+    }
+
+    dailyChart = new Chart(chartCanvas, {
         type: "line",
 
         data: {
