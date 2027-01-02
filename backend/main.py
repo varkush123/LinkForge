@@ -444,6 +444,29 @@ def get_analytics(
     }
 
 
+# Get public platform statistics
+@app.get("/api/platform-stats")
+def get_platform_stats(
+    db: Session = Depends(get_db)
+):
+
+    # Get total registered users
+    total_users = db.execute(
+        text('SELECT COUNT(*) FROM neon_auth."user"')
+    ).scalar()
+
+    # Get total URLs created
+    total_urls = db.query(URL).count()
+
+    # Get total clicks
+    total_clicks = db.query(Click).count()
+
+    return {
+        "total_users": total_users,
+        "total_urls": total_urls,
+        "total_clicks": total_clicks
+    }
+
 
 # Get all registered users (Admin only)
 @app.get("/api/admin/users")
