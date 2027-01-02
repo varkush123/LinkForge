@@ -1029,8 +1029,22 @@ body {
 }
 
 .admin-main .stat-card {
+    background: white;
     border-radius: 10px;
     padding: 25px;
+    box-shadow: 0 5px 20px rgba(54, 48, 130, 0.05);
+}
+
+.admin-main .stat-card h3 {
+    font-size: 14px;
+    color: #85859c;
+    margin-bottom: 15px;
+}
+
+.admin-main .stat-card p {
+    font-size: 29px;
+    font-weight: bold;
+    color: #5145cd;
 }
 
 
@@ -1144,6 +1158,22 @@ body {
     padding: 14px;
     text-align: left;
     border-bottom: 1px solid #eee;
+}
+
+/* Admin Dashboard Analytics */
+
+.admin-main .chart-container {
+    width: 100%;
+    min-height: 300px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(54, 48, 130, 0.05);
+    position: relative;
+}
+
+.admin-main .chart-container canvas {
+    max-width: 100%;
 }
 
 /* Responsive Design */
