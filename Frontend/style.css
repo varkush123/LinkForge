@@ -1370,3 +1370,20 @@ body {
 .unblock-btn:hover {
     background-color: #bbf7d0;
 }
+
+/* Admin URL Delete Button */
+.admin-delete-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+    background-color: #fecaca;
+}

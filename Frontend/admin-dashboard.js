@@ -132,6 +132,11 @@ async function loadAdminDashboard() {
                     </a>
                 </td>
                 <td>${url.total_clicks}</td>
+                <td>
+                    <button class="admin-delete-btn" data-url-id="${url.id}">
+                        Delete
+                    </button>
+                </td>
             `;
 
             adminUrlTableBody.appendChild(row);
@@ -188,6 +193,60 @@ adminUserTableBody.addEventListener("click", async function (event) {
 
         console.error("Block/Unblock error:", error);
         alert("Unable to update user status.");
+
+    }
+
+});
+
+
+// Handle Admin URL Delete
+adminUrlTableBody.addEventListener("click", async function (event) {
+
+    const button = event.target.closest(".admin-delete-btn");
+
+    if (!button) {
+        return;
+    }
+
+    const urlId = button.dataset.urlId;
+
+    // Ask for confirmation
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this URL?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const sessionResult = await auth.getSession();
+        const token = sessionResult.data.session.token;
+
+        const response = await fetch(
+            `http://127.0.0.1:8000/api/admin/urls/${urlId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to delete URL.");
+        }
+
+        alert("URL deleted successfully.");
+
+        // Refresh dashboard data
+        await loadAdminDashboard();
+
+    } catch (error) {
+
+        console.error("Admin URL delete error:", error);
+        alert("Unable to delete URL.");
 
     }
 

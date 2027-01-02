@@ -364,6 +364,40 @@ def delete_my_url(
     }
 
 
+# Admin can delete any URL
+@app.delete("/api/admin/urls/{url_id}")
+def admin_delete_url(
+    url_id: int,
+    admin_user: dict = Depends(get_admin_user),
+    db: Session = Depends(get_db)
+):
+
+    # Find URL by ID
+    url_data = db.query(URL).filter(
+        URL.id == url_id
+    ).first()
+
+    # Check if URL exists
+    if not url_data:
+        raise HTTPException(
+            status_code=404,
+            detail="URL not found"
+        )
+
+    # Delete related click records first
+    db.query(Click).filter(
+        Click.url_id == url_id
+    ).delete(synchronize_session=False)
+
+    # Delete URL
+    db.delete(url_data)
+    db.commit()
+
+    return {
+        "message": "URL deleted successfully"
+    }
+
+
 
 # Get analytics for all URLs
 @app.get("/api/analytics")
