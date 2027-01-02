@@ -6,6 +6,6 @@
     "vite": "^8.4.6"
   },
   "scripts": {
-    "dev": "vite Frontend --host 127.0.0.1 --port 5500 --strictPort"
+    "dev": "vite frontend --host 127.0.0.1 --port 5500 --strictPort"
   }
 }
