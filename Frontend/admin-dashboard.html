@@ -8,6 +8,7 @@
     <title>LinkForge | Admin Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -25,7 +26,6 @@
                 <a href="#users">User Management</a>
                 <a href="#urls">URL Management</a>
                 <a href="#analytics">Analytics</a>
-                <a href="#roles">Role Management</a>
             </nav>
 
             <button id="logoutBtn">Logout</button>
@@ -134,20 +134,17 @@
 
                 <h2>Platform Analytics</h2>
 
-                <p>Overall URL and click statistics are available in the overview above.</p>
+                <div class="chart-container">
+
+                    <h3>Daily Platform Clicks</h3>
+
+                    <canvas id="adminClicksChart"></canvas>
+
+                </div>
 
             </section>
 
-
-            <!-- Role Management -->
-            <section id="roles" class="admin-section">
-
-                <h2>Role Management</h2>
-
-                <p>Manage user and admin permissions from this section.</p>
-
-            </section>
-
+            
         </main>
 
     </div>

@@ -154,6 +154,88 @@ async function loadAdminDashboard() {
 }
 
 
+// Load Admin Daily Analytics Chart
+async function loadAdminDailyChart() {
+
+    try {
+
+        // Get current session
+        const sessionResult = await auth.getSession();
+
+        if (!sessionResult.data?.session) {
+            return;
+        }
+
+        // Get JWT token
+        const token = sessionResult.data.session.token;
+
+        // Fetch admin daily analytics
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/admin/analytics/daily",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load daily analytics.");
+        }
+
+        const data = await response.json();
+
+        // Get dates and clicks
+        const dates = data.daily_analytics.map(
+            function (item) {
+                return item.date;
+            }
+        );
+
+        const clicks = data.daily_analytics.map(
+            function (item) {
+                return item.total_clicks;
+            }
+        );
+
+        // Create line chart
+        new Chart(document.getElementById("adminClicksChart"), {
+
+            type: "line",
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: "Total Clicks",
+                    data: clicks,
+                    borderWidth: 2,
+                    tension: 0.3
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Admin chart error:", error);
+
+    }
+
+}
+
+
+
 // Handle Block and Unblock buttons
 adminUserTableBody.addEventListener("click", async function (event) {
 
@@ -264,3 +346,4 @@ logoutBtn.addEventListener("click", async function () {
 
 // Load dashboard when page opens
 loadAdminDashboard();
+loadAdminDailyChart();

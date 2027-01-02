@@ -1387,3 +1387,21 @@ body {
 .admin-delete-btn:hover {
     background-color: #fecaca;
 }
+
+/* Admin Logout Button */
+#logoutBtn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#logoutBtn:hover {
+    background-color: #fecaca;
+    color: #991b1b;
+}

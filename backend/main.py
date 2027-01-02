@@ -520,3 +520,35 @@ def get_daily_analytics(
     return {
         "daily_analytics": result
     }
+
+
+# Get daily analytics for all URLs (Admin)
+@app.get("/api/admin/analytics/daily")
+def get_admin_daily_analytics(
+    admin_user: dict = Depends(get_admin_user),
+    db: Session = Depends(get_db)
+):
+
+    # Get daily clicks for all users
+    daily_clicks = (
+        db.query(
+            cast(Click.clicked_at, Date).label("click_date"),
+            func.count(Click.id).label("total_clicks")
+        )
+        .group_by(cast(Click.clicked_at, Date))
+        .order_by(cast(Click.clicked_at, Date))
+        .all()
+    )
+
+    # Prepare daily analytics data
+    result = []
+
+    for click in daily_clicks:
+        result.append({
+            "date": str(click.click_date),
+            "total_clicks": click.total_clicks
+        })
+
+    return {
+        "daily_analytics": result
+    }
