@@ -87,7 +87,13 @@ async function loadAdminDashboard() {
                     <td>${user.email}</td>
                     <td>${user.role}</td>
                     <td>${user.email_verified ? "Verified" : "Not Verified"}</td>
-                    <td>-</td>
+                    <td>${user.role === "admin"
+                            ? "-"
+                            : user.banned
+                                ? `<button class="unblock-btn" data-user-id="${user.user_id}">Unblock</button>`
+                                : `<button class="block-btn" data-user-id="${user.user_id}">Block</button>`
+                        } 
+                    </td>
                 `;
 
                 adminUserTableBody.appendChild(row);
@@ -141,6 +147,52 @@ async function loadAdminDashboard() {
         `;
     }
 }
+
+
+// Handle Block and Unblock buttons
+adminUserTableBody.addEventListener("click", async function (event) {
+
+    const button = event.target.closest(".block-btn, .unblock-btn");
+
+    if (!button) {
+        return;
+    }
+
+    const userId = button.dataset.userId;
+
+    try {
+
+        if (button.classList.contains("block-btn")) {
+
+            await auth.admin.banUser({
+                userId: userId,
+                banReason: "Blocked by LinkForge administrator"
+            });
+
+            alert("User blocked successfully.");
+
+        } else {
+
+            await auth.admin.unbanUser({
+                userId: userId
+            });
+
+            alert("User unblocked successfully.");
+
+        }
+
+        // Refresh user table
+        await loadAdminDashboard();
+
+    } catch (error) {
+
+        console.error("Block/Unblock error:", error);
+        alert("Unable to update user status.");
+
+    }
+
+});
+
 
 // Logout admin
 logoutBtn.addEventListener("click", async function () {

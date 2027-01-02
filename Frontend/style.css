@@ -1334,3 +1334,39 @@ body {
         flex-direction: column;
     }
 }
+
+
+/* Block Button */
+.block-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.block-btn:hover {
+    background-color: #fecaca;
+}
+
+
+/* Unblock Button */
+.unblock-btn {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.unblock-btn:hover {
+    background-color: #bbf7d0;
+}

@@ -425,6 +425,7 @@ def get_all_users(
             u.email,
             u."emailVerified",
             u."createdAt",
+            u.banned,
             COALESCE(ur.role, 'user') AS app_role
         FROM neon_auth."user" AS u
         LEFT JOIN user_roles AS ur
@@ -442,7 +443,8 @@ def get_all_users(
             "email": user.email,
             "email_verified": user.emailVerified,
             "role": user.app_role,
-            "created_at": user.createdAt
+            "created_at": user.createdAt,
+            "banned": user.banned
         })
 
     return {
