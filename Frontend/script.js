@@ -1,5 +1,20 @@
 import auth from "./auth.js";
 
+// Check login session when Shortener page opens
+async function checkLogin() {
+
+    const sessionResult = await auth.getSession();
+
+    if (!sessionResult.data?.session) {
+        alert("Please login first!");
+        window.location.href = "auth.html";
+    }
+
+}
+
+// Run login check when page loads
+checkLogin();
+
 // Get HTML elements
 const originalUrlInput = document.getElementById("originalUrl");
 const shortenBtn = document.getElementById("shortenBtn");

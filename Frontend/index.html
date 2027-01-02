@@ -5,201 +5,241 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LinkForge | Smart URL Shortener</title>
+    <title>LinkForge | Welcome</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="container">
+    <main class="welcome-container">
 
         <!-- Navigation Bar -->
-        <nav class="navbar">
+        <nav class="welcome-navbar">
 
             <div class="brand">
                 <span class="brand-icon">L</span>
                 <span>LinkForge</span>
             </div>
 
-            <p class="nav-tagline">Smart Link Management</p>
+            <div class="welcome-nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="auth.html">Login / Sign Up</a>
+            </div>
 
         </nav>
 
+        <!-- Hero Section -->
+        <section class="welcome-hero">
 
-        <!-- Main Hero Section -->
-        <section class="hero">
-
-            <div class="hero-badge">
-                SIMPLE. SHORT. SHAREABLE.
+            <div class="welcome-badge">
+                SMART. SIMPLE. POWERFUL.
             </div>
 
             <h1>
-                Make your links
-                <span>short & powerful.</span>
+                Make every link
+                <span>count with LinkForge.</span>
             </h1>
 
-            <p class="hero-description">
-                Transform long URLs into short, clean and shareable
-                links with LinkForge.
+            <p>
+                Create short, clean and shareable links.
+                Manage your URLs and track their performance
+                with simple and powerful analytics.
             </p>
 
+            <div class="welcome-actions">
 
-            <!-- URL Input Section -->
-            <div class="url-section">
+                <a href="auth.html" class="primary-btn">
+                    Get Started
+                </a>
 
-                <label for="originalUrl">Paste your long URL</label>
-
-                <div class="input-group">
-
-                    <input
-                        type="url"
-                        id="originalUrl"
-                        placeholder="https://example.com/your-long-url"
-                        required
-                    >
-
-                    <button id="shortenBtn" type="button">
-                        Shorten URL
-                    </button>
-
-                </div>
-                <div class="visibility-option">
-
-                    <label for="urlVisibility">URL Visibility</label>
-
-                    <select id="urlVisibility">
-                        <option value="false" selected>Private</option>
-                        <option value="true">Public</option>
-                    </select>
-
-                    <p class="input-hint">
-                       <p class="input-hint">
-                            Private URLs are not listed publicly, but anyone with the link can access them.
-                            Public URLs are visible to all logged-in users.
-                       </p>
-                    </p>
-
-                </div>
-
-                <p class="input-hint">
-                    Enter a valid website URL to get started.
-                </p>
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
 
             </div>
 
+        </section>
 
-            <!-- Short URL Result -->
-            <section id="result" class="result" hidden>
 
-                <div class="result-heading">
-                    <h2>Your short link is ready!</h2>
-                    <p>Your link has been successfully created.</p>
+        <!-- Platform Statistics -->
+        <section class="platform-stats" id="stats">
+
+            <div class="stats-heading">
+                <h2>LinkForge in Numbers</h2>
+
+                <p>
+                    See how LinkForge is helping users manage their links.
+                </p>
+            </div>
+
+            <div class="platform-stats-container">
+
+                <div class="platform-stat-card">
+                    <h3>Total Users</h3>
+                    <p id="platformTotalUsers">0</p>
                 </div>
 
-                <label for="shortUrl">Your shortened URL</label>
-
-                <div class="short-url-box">
-
-                    <a id="shortUrl" href="#" target="_blank">
-                        Short URL
-                    </a>
-
-                    <div class="result-actions">
-
-                        <button id="copyBtn" class="copy-btn" type="button">
-                            Copy
-                        </button>
-
-                        <button id="previewBtn" class="preview-btn" type="button">
-                            Preview
-                        </button>
-
-                    </div>
-
+                <div class="platform-stat-card">
+                    <h3>Total URLs Created</h3>
+                    <p id="platformTotalUrls">0</p>
                 </div>
 
+                <div class="platform-stat-card">
+                    <h3>Total Clicks</h3>
+                    <p id="platformTotalClicks">0</p>
+                </div>
 
-                <!-- Same Page Link Preview -->
-                <div id="previewSection" class="preview-section" hidden>
+            </div>
 
-                    <h3>Link Preview</h3>
+        </section>
 
-                    <p class="preview-label">
-                        Destination website
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+
+            <div class="section-heading">
+                <h2>How LinkForge Works</h2>
+
+                <p>
+                    Create and manage your short links in three simple steps.
+                </p>
+            </div>
+
+            <div class="steps-container">
+
+                <div class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Create Your Account</h3>
+
+                    <p>
+                        Sign up or log in to your LinkForge account
+                        to get started.
                     </p>
 
-                    <p id="previewDomain" class="preview-domain"></p>
+                </div>
 
-                    <p id="previewUrl" class="preview-url"></p>
+                <div class="step-card">
 
-                    <p class="preview-note">
-                        Check the destination before opening the link.
+                    <div class="step-number">02</div>
+
+                    <h3>Shorten Your URL</h3>
+
+                    <p>
+                        Paste your long URL and create a short,
+                        shareable link.
                     </p>
-
-                    <a
-                        id="continueBtn"
-                        class="continue-btn"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Continue to website
-                    </a>
 
                 </div>
 
-            </section>
+                <div class="step-card">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Track Your Links</h3>
+
+                    <p>
+                        Manage your URLs and monitor clicks
+                        from your dashboard.
+                    </p>
+
+                </div>
+
+            </div>
 
         </section>
 
 
         <!-- Features Section -->
-        <section class="features">
+        <section class="welcome-features" id="features">
 
-            <h2>Why choose LinkForge?</h2>
+            <div class="section-heading">
+                <h2>Why Choose LinkForge?</h2>
 
-            <p class="features-description">
-                Everything you need to create and manage your links easily.
-            </p>
+                <p>
+                    Everything you need to create, manage and track your links.
+                </p>
+            </div>
 
+            <div class="welcome-feature-container">
 
-            <div class="feature-list">
+                <div class="welcome-feature-card">
 
-                <div class="feature">
+                    <div class="welcome-feature-icon">01</div>
 
-                    <div class="feature-icon">01</div>
-
-                    <h3>Fast & Easy</h3>
+                    <h3>Easy URL Shortening</h3>
 
                     <p>
-                        Create short links in just a few seconds.
+                        Convert long URLs into short and shareable links
+                        in just a few seconds.
                     </p>
 
                 </div>
 
+                <div class="welcome-feature-card">
 
-                <div class="feature">
-
-                    <div class="feature-icon">02</div>
-
-                    <h3>Reliable Links</h3>
-
-                    <p>
-                        Store and manage your shortened URLs.
-                    </p>
-
-                </div>
-
-
-                <div class="feature">
-
-                    <div class="feature-icon">03</div>
+                    <div class="welcome-feature-icon">02</div>
 
                     <h3>Link Analytics</h3>
 
                     <p>
-                        Track clicks and understand link performance.
+                        Monitor link clicks and understand how your
+                        shortened URLs perform.
+                    </p>
+
+                </div>
+
+                <div class="welcome-feature-card">
+
+                    <div class="welcome-feature-icon">03</div>
+
+                    <h3>Public & Private Links</h3>
+
+                    <p>
+                        Choose whether your shortened URLs appear
+                        on the public URLs page.
+                    </p>
+
+                </div>
+
+                <div class="welcome-feature-card">
+
+                    <div class="welcome-feature-icon">04</div>
+
+                    <h3>URL Management</h3>
+
+                    <p>
+                        View, copy, preview and delete your URLs
+                        from your personal dashboard.
+                    </p>
+
+                </div>
+
+                <div class="welcome-feature-card">
+
+                    <div class="welcome-feature-icon">05</div>
+
+                    <h3>Automatic Expiry</h3>
+
+                    <p>
+                        Shortened links automatically expire
+                        after 7 days.
+                    </p>
+
+                </div>
+
+                <div class="welcome-feature-card">
+
+                    <div class="welcome-feature-icon">06</div>
+
+                    <h3>Secure Authentication</h3>
+
+                    <p>
+                        Access your personal URL management
+                        through your authenticated account.
                     </p>
 
                 </div>
@@ -209,19 +249,30 @@
         </section>
 
 
+        <!-- Get Started Section -->
+        <section class="welcome-cta">
+
+            <h2>Ready to make your links smarter?</h2>
+
+            <p>
+                Join LinkForge today and start creating,
+                managing and tracking your short links.
+            </p>
+
+            <a href="auth.html" class="primary-btn">
+                Create Your Free Account
+            </a>
+
+        </section>
+
         <!-- Footer -->
-        <footer class="footer">
-
-            <p>© 2026 LinkForge. Make every link count.</p>
-
+        <footer class="welcome-footer">
+            <p>© 2027 LinkForge. Make every link count.</p>
+            <p>Built to make link management simple.</p>
         </footer>
 
     </main>
-
-
-    <script type="module" src="auth.js"></script>
-    <script type="module" src="script.js"></script>
+    <script type="module" src="welcome.js"></script>
 
 </body>
-
 </html>
